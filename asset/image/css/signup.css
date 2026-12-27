@@ -1,0 +1,11 @@
+/* ===== Create Account page ===== */
+/* ---------- Checkbox ---------- */
+.check { display: flex; align-items: center; gap: 14px; justify-content: center; margin: 4px 0 18px; font-size: 1.02rem; cursor: pointer; flex-wrap: wrap; }
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check .box { width: 30px; height: 30px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; display: grid; place-items: center; transition: background .2s, transform .2s; }
+.check .box svg { width: 20px; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s; }
+.check input:checked + .box { background: var(--brown); transform: scale(1.08); }
+.check input:checked + .box svg { stroke-dashoffset: 0; }
+.check input:focus-visible + .box { box-shadow: 0 0 0 4px rgba(140, 94, 63, .3); }
+.check.invalid .box { border-color: var(--err); animation: shake .45s; }
+

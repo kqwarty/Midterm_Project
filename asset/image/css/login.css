@@ -1,0 +1,317 @@
+
+:root {
+    --cream: #FFF9EF;
+    --tan: #F7D89C;
+    --ink: #3D3935;
+    --brown: #9A6E4F;
+    --accent: #8A93FF;
+    --gray: #808080;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #000;
+}
+
+/* HEADER */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 16px 22px;
+    background: var(--tan);
+}
+
+.page-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 30px;
+}
+
+.logo {
+    position: absolute;
+    left: 30px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.page-header > div {
+    text-align: center;
+}
+
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.page-header .subtitle {
+    font-size: 14px;
+    opacity: 0.75;
+    margin-top: 4px;
+}
+
+/* CENTERED LOGIN LAYOUT */
+.page-main {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 22px;
+}
+
+.login-content {
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.6s ease both;
+}
+
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* INPUT FIELDS */
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.field-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.field-between .forgot-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    margin-bottom: 7px;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    padding: 13px 48px 13px 20px;
+    font-size: 15px;
+    background: #fff;
+    border: 1.5px solid #000;
+    border-radius: 9999px;
+    outline: none;
+    transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.input::placeholder {
+    color: var(--gray);
+}
+
+.input:focus {
+    border-color: var(--brown);
+    box-shadow: 0 0 0 4px rgba(154, 110, 79, 0.18);
+}
+
+/* PASSWORD VISIBILITY */
+.eye-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--gray);
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+}
+
+.eye-btn:hover {
+    color: var(--ink);
+}
+
+.eye-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.eye-btn .icon-show {
+    display: none;
+}
+
+.input-wrap.visible .icon-show {
+    display: block;
+}
+
+.input-wrap.visible .icon-hide {
+    display: none;
+}
+
+/* LOGIN BUTTON */
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s;
+}
+
+.btn-ink {
+    background: var(--ink);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* ERROR AND SUCCESS MESSAGES */
+.error-box,
+.success-box {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.error-box {
+    color: #B91C1C;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.success-box {
+    color: #028A02;
+    background: rgba(0, 200, 0, 0.1);
+    border: 1px solid rgba(0, 200, 0, 0.3);
+}
+
+.error-box.show,
+.success-box.show {
+    display: block;
+}
+
+.error-box.show {
+    animation: shake 0.4s ease;
+}
+
+.success-box.show {
+    animation: fadeUp 0.4s ease;
+}
+
+/* SIGN-UP LINK */
+.bottom-text {
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+.bottom-text a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+/* ANIMATIONS */
+.fade-up {
+    animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 480px) {
+    .page-header {
+        justify-content: flex-start;
+    }
+
+    .page-header h1 {
+        font-size: 20px;
+    }
+
+    .page-header .logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .page-main {
+        padding: 25px 20px;
+    }
+}

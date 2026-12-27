@@ -1,0 +1,14 @@
+@media (max-width: 760px) {
+    .site-header,
+    .main-nav {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        gap: 0.6rem;
+    }
+
+    .page-content {
+        width: min(100% - 1.5rem, 72rem);
+    }
+}

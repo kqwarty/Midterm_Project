@@ -1,0 +1,12 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(?:config|includes|database|storage|api/config)(?:/|$) - [F,L,NC]
+    RewriteRule \.(?:sql|log|ini|env)$ - [F,L,NC]
+</IfModule>
+
+<FilesMatch "^(?:\.env|\.gitignore|README\.md)$">
+    Require all denied
+</FilesMatch>

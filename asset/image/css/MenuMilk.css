@@ -1,0 +1,911 @@
+/* ========================================
+   PATEALAWA MENU MILK TEA
+   Same design as Fruit Soda
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fbf5eb;
+    color: #171717;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    min-height: 75px;
+    padding: 10px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: #f4d98f;
+    border-bottom: 2px solid #333;
+}
+
+
+/* LOGO */
+
+.logo {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    display: block;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    padding: 9px 16px;
+
+    border-radius: 25px;
+
+    background: #e8e8e8;
+    color: #171717;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+nav a.active {
+    background: #95603f;
+    color: white;
+    font-weight: bold;
+}
+
+nav a.order-link {
+    background: #171717;
+    color: white;
+}
+
+
+/* CART COUNT */
+
+#cartCount {
+    display: none;
+
+    margin-left: 4px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 2px 5px;
+
+    border-radius: 50%;
+
+    background: red;
+    color: white;
+
+    font-size: 11px;
+
+    text-align: center;
+    line-height: 15px;
+}
+
+
+/* ========================================
+   MAIN
+======================================== */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: 40px auto 60px;
+}
+
+
+/* ========================================
+   INTRO
+======================================== */
+
+.intro {
+    text-align: center;
+
+    animation: fadeDown 0.7s ease;
+}
+
+.intro h1 {
+    margin-bottom: 5px;
+
+    font-size: 42px;
+}
+
+.intro p {
+    margin-top: 0;
+
+    font-size: 18px;
+
+    color: #4d4438;
+}
+
+
+/* ========================================
+   CATEGORIES
+======================================== */
+
+.categories {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 35px 0;
+}
+
+.category {
+    padding: 11px 20px;
+
+    border-radius: 30px;
+
+    background: #f4d98f;
+    color: #171717;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+
+    background: white;
+}
+
+.category.active {
+    background: #95603f;
+    color: white;
+}
+
+
+/* ========================================
+   MENU SECTION
+======================================== */
+
+.menu-section {
+    margin-top: 35px;
+}
+
+.menu-section h2 {
+    margin-bottom: 25px;
+
+    text-align: center;
+
+    color: #f3261d;
+
+    text-transform: uppercase;
+
+    font-size: 30px;
+}
+
+
+/* ========================================
+   PRODUCTS
+======================================== */
+
+.products {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* PRODUCT CARD */
+
+.product {
+    padding: 15px;
+
+    border-radius: 20px;
+
+    background: #f4d98f;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.12);
+
+    animation: cardShow 0.6s ease;
+
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    display: block;
+
+    transition: 0.4s;
+}
+
+.product:hover .product-image {
+    transform: scale(1.03);
+}
+
+
+/* PRODUCT TEXT */
+
+.product h3 {
+    margin: 12px 0 5px;
+
+    font-size: 18px;
+}
+
+.product p {
+    margin: 5px;
+
+    font-size: 14px;
+
+    color: #4d4438;
+}
+
+
+/* PRICE */
+
+.price {
+    margin-top: 8px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #74472f;
+}
+
+
+/* ========================================
+   ADD BUTTON
+======================================== */
+
+.add-button {
+    width: 45px;
+    height: 45px;
+
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #fbf5eb;
+    color: #171717;
+
+    font-size: 27px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.products .add-button[data-menu-product] {
+    width: 100%;
+    height: auto;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.products .add-button[data-menu-product]:hover {
+    transform: translateY(-1px);
+}
+
+.add-button:hover {
+    background: white;
+
+    transform: rotate(90deg) scale(1.1);
+}
+
+.add-button:active {
+    transform: scale(0.9);
+}
+
+
+/* ========================================
+   CUSTOMIZATION MODAL
+======================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+
+    z-index: 1000;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* MODAL BOX */
+
+.modal-box {
+    position: relative;
+
+    width: 95%;
+    max-width: 500px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background: #fbf5eb;
+
+    transform:
+        scale(0.7)
+        translateY(30px);
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal.show .modal-box {
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+
+/* MODAL TITLE */
+
+.modal-box h2 {
+    margin-top: 0;
+
+    text-align: center;
+
+    color: #74472f;
+}
+
+
+/* CLOSE BUTTON */
+
+.close-button {
+    position: absolute;
+
+    top: 10px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #eee;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-button:hover {
+    background: #ddd;
+
+    transform: rotate(90deg);
+}
+
+
+/* SELECTED DRINK */
+
+.selected-drink {
+    text-align: center;
+
+    padding: 10px;
+
+    border-radius: 10px;
+
+    background: #f4d98f;
+}
+
+
+/* ========================================
+   OPTION GROUP
+======================================== */
+
+.option-group {
+    margin-top: 20px;
+}
+
+.option-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #4d4438;
+}
+
+
+/* SELECT */
+
+.option-group select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+.option-group select:focus {
+    border-color: #95603f;
+}
+
+
+/* ========================================
+   CHOICE BUTTONS
+======================================== */
+
+.choice-buttons {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.size-choice,
+.sugar-choice,
+.ice-choice,
+.special-size {
+    flex: 1;
+
+    min-width: 70px;
+
+    padding: 10px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: #171717;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+
+    font-size: 13px;
+}
+
+.size-choice:hover,
+.sugar-choice:hover,
+.ice-choice:hover,
+.special-size:hover {
+    border-color: #95603f;
+
+    transform: translateY(-2px);
+}
+
+
+/* ACTIVE CHOICE */
+
+.size-choice.active,
+.sugar-choice.active,
+.ice-choice.active,
+.special-size.active {
+    border-color: #95603f;
+
+    background: #95603f;
+
+    color: white;
+
+    font-weight: bold;
+}
+
+
+/* PRICE UNDER SIZE */
+
+.size-choice span,
+.special-size span {
+    display: block;
+
+    margin-top: 3px;
+
+    font-size: 12px;
+}
+
+
+/* ========================================
+   QUANTITY
+======================================== */
+
+.quantity-control {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+}
+
+.quantity-control button {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #95603f;
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.quantity-control button:hover {
+    background: #74472f;
+
+    transform: scale(1.08);
+}
+
+#drinkQuantity {
+    min-width: 30px;
+
+    text-align: center;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+/* ========================================
+   TOTAL
+======================================== */
+
+.modal-total {
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: #f4d98f;
+
+    font-size: 18px;
+}
+
+.modal-total strong {
+    color: #74472f;
+}
+
+
+/* ========================================
+   MODAL ADD BUTTON
+======================================== */
+
+.modal-add-button {
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 25px;
+
+    background: #95603f;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.modal-add-button:hover {
+    background: #74472f;
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+    padding: 35px 8%;
+
+    background: #f4d98f;
+
+    border-top: 2px solid #333;
+}
+
+.footer-column h3 {
+    margin-top: 0;
+}
+
+.footer-column p {
+    margin: 7px 0;
+}
+
+.footer-column a {
+    color: #171717;
+
+    text-decoration: none;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   TOAST
+======================================== */
+
+.toast {
+    position: fixed;
+
+    bottom: 25px;
+    left: 50%;
+
+    padding: 14px 22px;
+
+    border-radius: 25px;
+
+    background: #171717;
+    color: white;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        translate(-50%, 80px);
+
+    transition: 0.3s;
+
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeDown {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes cardShow {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 800px) {
+
+    header {
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding-bottom: 18px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 500px) {
+
+    main {
+        width: 94%;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .product {
+        max-width: 320px;
+
+        width: 100%;
+
+        margin: auto;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+    }
+
+    .copyright {
+        grid-column: auto;
+    }
+
+    nav a {
+        padding: 8px 11px;
+
+        font-size: 13px;
+    }
+}

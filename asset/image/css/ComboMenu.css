@@ -1,0 +1,566 @@
+/* ================================
+   PATEALAWA COMBO MENU
+   SAME DESIGN AS MENU / FRUIT SODA / BURGERS
+================================ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff8e8;
+    color: #5a321e;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.site-header {
+    background: #f6c928;
+
+    min-height: 80px;
+
+    padding: 12px 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    box-shadow:
+        0 3px 10px
+        rgba(90, 50, 30, 0.15);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    text-decoration: none;
+}
+
+.brand-image {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #5a321e;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    padding: 10px 14px;
+
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.main-nav a:hover {
+    background: rgba(255, 255, 255, 0.5);
+
+    transform: translateY(-2px);
+}
+
+.main-nav a.active {
+    background: #ffffff;
+
+    color: #5a321e;
+}
+
+.main-nav .nav-button {
+    background: #5a321e;
+
+    color: #ffffff;
+}
+
+.main-nav .nav-button:hover {
+    background: #7a4327;
+}
+
+
+/* ================================
+   CART COUNT
+================================ */
+
+#cartCount {
+    background: #c84b32;
+
+    color: #ffffff;
+
+    min-width: 22px;
+    height: 22px;
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+
+    margin-left: 3px;
+}
+
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.page-content {
+    width: 92%;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 40px 0 60px;
+}
+
+
+/* ================================
+   INTRO
+================================ */
+
+.intro {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: 42px;
+
+    color: #5a321e;
+
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: #7a4327;
+
+    font-size: 17px;
+}
+
+
+/* ================================
+   CATEGORY TABS
+================================ */
+
+.category-tabs {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 40px;
+}
+
+.category {
+    text-decoration: none;
+
+    color: #5a321e;
+
+    background: #f3e2b5;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    transition: 0.3s ease;
+}
+
+.category:hover {
+    background: #f6c928;
+
+    transform: translateY(-2px);
+}
+
+.category.active {
+    background: #5a321e;
+
+    color: #ffffff;
+}
+
+
+/* ================================
+   MENU SECTION
+================================ */
+
+.menu-section h2 {
+    text-align: center;
+
+    color: #c84b32;
+
+    font-size: 28px;
+
+    margin-bottom: 25px;
+}
+
+
+/* ================================
+   PRODUCT GRID
+================================ */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* ================================
+   PRODUCT CARD
+================================ */
+
+.product-card {
+    background: #f6c928;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 7px 18px
+        rgba(90, 50, 30, 0.15);
+
+    transition: 0.3s ease;
+
+    animation: cardAppear 0.6s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(90, 50, 30, 0.22);
+}
+
+
+/* ================================
+   PRODUCT IMAGE
+================================ */
+
+.product-image {
+    width: 100%;
+
+    height: 230px;
+
+    display: block;
+
+    object-fit: cover;
+
+    background: #f3e2b5;
+}
+
+
+/* ================================
+   PRODUCT INFO
+================================ */
+
+.product-info {
+    padding: 20px;
+
+    text-align: center;
+}
+
+.product-info h3 {
+    color: #5a321e;
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ================================
+   PRICE
+================================ */
+
+.price {
+    color: #c84b32;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+}
+
+
+/* ================================
+   ADD BUTTON
+================================ */
+
+.add-button {
+    width: 100%;
+
+    border: none;
+
+    background: #5a321e;
+
+    color: #ffffff;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.add-button:hover {
+    background: #c84b32;
+
+    transform: translateY(-2px);
+}
+
+.add-button:active {
+    transform: scale(0.97);
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.site-footer {
+    margin-top: 60px;
+
+    background: #f6c928;
+
+    color: #5a321e;
+
+    padding: 35px 6% 20px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.site-footer strong {
+    color: #5a321e;
+
+    font-size: 18px;
+}
+
+.site-footer span {
+    color: #7a4327;
+}
+
+.site-footer a {
+    color: #5a321e;
+
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: #c84b32;
+}
+
+.site-footer small {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid
+        rgba(90, 50, 30, 0.2);
+}
+
+
+/* ================================
+   TOAST
+================================ */
+
+.toast {
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    background: #5a321e;
+
+    color: #ffffff;
+
+    padding: 14px 20px;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+
+    transition: 0.3s ease;
+
+    z-index: 2000;
+}
+
+.toast.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* ================================
+   ANIMATION
+================================ */
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 900px) {
+
+    .product-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .site-header {
+        flex-direction: column;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .page-content {
+        width: 94%;
+
+        padding-top: 30px;
+    }
+
+    .intro h1 {
+        font-size: 32px;
+    }
+
+    .category-tabs {
+        gap: 7px;
+    }
+
+    .category {
+        padding: 10px 14px;
+
+        font-size: 14px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+    .site-footer small {
+        grid-column: auto;
+    }
+
+    .main-nav {
+        gap: 4px;
+    }
+
+    .main-nav a {
+        padding: 8px 9px;
+
+        font-size: 14px;
+    }
+
+}

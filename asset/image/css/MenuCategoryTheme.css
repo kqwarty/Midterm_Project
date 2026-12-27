@@ -1,0 +1,381 @@
+body.menu-category-page {
+    margin: 0;
+    color: #171717;
+    background: #fbf5eb;
+    font-family: Arial, sans-serif;
+    line-height: normal;
+}
+
+body.menu-category-page > .site-header {
+    position: static;
+    z-index: auto;
+    min-height: 75px;
+    padding: 10px 5%;
+    border: 0;
+    border-bottom: 2px solid #333;
+    background: #f4d98f;
+    box-shadow: none;
+}
+
+body.menu-category-page .brand-image {
+    display: block;
+    width: 58px;
+    height: 58px;
+    border: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+body.menu-category-page nav.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+body.menu-category-page nav.main-nav a {
+    padding: 9px 16px;
+    border-radius: 25px;
+    color: #171717;
+    background: #e8e8e8;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+body.menu-category-page nav.main-nav a:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+body.menu-category-page nav.main-nav a.active {
+    color: #fff;
+    background: #95603f;
+    font-weight: 700;
+}
+
+body.menu-category-page nav.main-nav a.nav-button {
+    color: #fff;
+    background: #171717;
+}
+
+body.menu-category-page #cartCount {
+    display: none;
+    min-width: 19px;
+    height: 19px;
+    margin-left: 4px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    color: #fff;
+    background: red;
+    font-size: 11px;
+    line-height: 15px;
+    text-align: center;
+}
+
+body.menu-category-page > .page-content {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto 60px;
+    padding: 0;
+}
+
+body.menu-category-page .intro {
+    margin: 0;
+    text-align: center;
+    animation: fadeDown 0.7s ease;
+}
+
+body.menu-category-page .intro h1 {
+    margin: 0 0 5px;
+    color: #171717;
+    font-size: 42px;
+}
+
+body.menu-category-page .intro p {
+    margin: 0;
+    color: #4d4438;
+    font-size: 18px;
+}
+
+body.menu-category-page .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px 0;
+}
+
+body.menu-category-page .category-tabs .category {
+    padding: 11px 20px;
+    border-radius: 30px;
+    color: #171717;
+    background: #f4d98f;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+body.menu-category-page .category-tabs .category:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+body.menu-category-page .category-tabs .category.active {
+    color: #fff;
+    background: #95603f;
+}
+
+body.menu-category-page .menu-section {
+    margin-top: 35px;
+}
+
+body.menu-category-page .menu-section h2 {
+    margin: 0 0 25px;
+    color: #f3261d;
+    font-size: 30px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+body.menu-category-page .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+body.menu-category-page .menu-section[data-menu-group="Fruit Soda"] .product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: 20px;
+}
+
+body.menu-category-page .product-card {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    overflow: visible;
+    border-radius: 20px;
+    background: #f4d98f;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 12%);
+    text-align: center;
+    transition: 0.3s;
+}
+
+body.menu-category-page .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgb(0 0 0 / 20%);
+}
+
+body.menu-category-page .product-card .product-image {
+    width: 100%;
+    height: 180px;
+    flex: 0 0 180px;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+body.menu-category-page .menu-section[data-menu-group="Fruit Soda"] .product-card .product-image {
+    height: 160px;
+    flex-basis: 160px;
+}
+
+body.menu-category-page .product-card:hover .product-image {
+    transform: scale(1.03);
+}
+
+body.menu-category-page .product-card .product-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0;
+    text-align: center;
+}
+
+body.menu-category-page .product-card .product-info h3 {
+    margin: 12px 0 5px;
+    color: #171717;
+    font-size: 18px;
+}
+
+body.menu-category-page .product-card .description {
+    min-height: 42px;
+    margin: 5px 0;
+    color: #4d4438;
+    font-size: 14px;
+    line-height: normal;
+}
+
+body.menu-category-page .product-card .price {
+    margin: 8px 0 0;
+    color: #74472f;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+body.menu-category-page .product-info > .price {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+body.menu-category-page .product-card .product-bottom {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+body.menu-category-page .menu-section[data-menu-group="Fruit Soda"] .product-bottom .price {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+body.menu-category-page .menu-section[data-menu-group="Fruit Soda"] .product-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+body.menu-category-page .menu-section[data-menu-group="Fruit Soda"] .product-bottom .add-button[data-menu-product] {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+body.menu-category-page .product-card .add-button {
+    display: inline-grid;
+    width: 45px;
+    min-height: 45px;
+    align-self: center;
+    place-items: center;
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #171717;
+    background: #fbf5eb;
+    font-size: 27px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+body.menu-category-page .product-card .product-info > .add-button {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.menu-category-page .product-card .product-bottom .add-button[data-menu-product] {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+body.menu-category-page .product-card .add-button:hover {
+    background: #fff;
+    transform: rotate(90deg) scale(1.08);
+}
+
+body.menu-category-page .product-card .product-info > .add-button:hover,
+body.menu-category-page .product-card .product-bottom .add-button[data-menu-product]:hover {
+    transform: translateY(-1px);
+}
+
+body.menu-category-page > .site-footer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin: 0;
+    padding: 35px 8%;
+    border: 0;
+    border-top: 2px solid #333;
+    color: #171717;
+    background: #f4d98f;
+}
+
+body.menu-category-page > .site-footer strong {
+    color: #171717;
+}
+
+body.menu-category-page > .site-footer span {
+    color: #4d4438;
+}
+
+body.menu-category-page > .site-footer a {
+    color: #171717;
+}
+
+body.menu-category-page > .site-footer small {
+    grid-column: 1 / -1;
+    padding-top: 20px;
+    border-top: 1px solid rgb(0 0 0 / 25%);
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    body.menu-category-page > .site-header {
+        flex-direction: column;
+        gap: 15px;
+        padding-bottom: 18px;
+    }
+
+    body.menu-category-page nav.main-nav {
+        justify-content: center;
+    }
+
+    body.menu-category-page .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.menu-category-page > .site-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    body.menu-category-page > .page-content {
+        width: 94%;
+    }
+
+    body.menu-category-page .intro h1 {
+        font-size: 34px;
+    }
+
+    body.menu-category-page .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.menu-category-page .product-card {
+        width: 100%;
+        max-width: 320px;
+        margin: auto;
+    }
+
+    body.menu-category-page > .site-footer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.menu-category-page > .site-footer small {
+        grid-column: auto;
+    }
+
+    body.menu-category-page nav.main-nav a {
+        padding: 8px 11px;
+        font-size: 13px;
+    }
+}

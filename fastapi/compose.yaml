@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      PATEALAWA_DB_HOST: ${PATEALAWA_DOCKER_DB_HOST:-host.docker.internal}
+      PATEALAWA_DB_PORT: ${PATEALAWA_DB_PORT:-3306}
+      PATEALAWA_DB_NAME: ${PATEALAWA_DB_NAME:-patealawa}
+      PATEALAWA_DB_USER: ${PATEALAWA_DB_USER:-root}
+      PATEALAWA_DB_PASSWORD: ${PATEALAWA_DB_PASSWORD:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
