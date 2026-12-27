@@ -9,6 +9,9 @@
 !/storage/receipts/.gitkeep
 /storage/backups/*
 !/storage/backups/.gitkeep
+/storage/videos/*
+!/storage/videos/.gitkeep
+/storage/.video_chunks/*
 .env
 .venv/
 __pycache__/

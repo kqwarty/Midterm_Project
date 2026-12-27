@@ -18,6 +18,7 @@
         "admin-trash": "/admin/trash",
         "store-settings": "/store/settings",
         "admin-settings": "/admin/settings",
+        "admin-videos": "/admin/videos",
         "orders": "/customer/orders"
     };
     const dualLoginActions = new Set(["admin-login", "login"]);

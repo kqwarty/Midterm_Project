@@ -830,6 +830,106 @@ document.querySelector("#settingsForm").addEventListener("submit", async event =
   }
 });
 
+const MAX_VIDEO_SIZE = 1024 * 1024 * 1024;
+const VIDEO_CHUNK_SIZE = 5 * 1024 * 1024;
+
+function formatFileSize(bytes) {
+  if (bytes < 1024 * 1024) return `${Math.ceil(bytes / 1024)} KB`;
+  if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+}
+
+async function loadAdminVideos() {
+  const list = document.querySelector("#videoUploadList");
+  try {
+    const result = await window.PatealawaApi.request("admin-videos", "GET");
+    const videos = Array.isArray(result.videos) ? result.videos : [];
+    list.innerHTML = videos.length ? videos.map(video => `
+      <article class="stack-item">
+        <div><strong>${escapeHtml(video.name)}</strong><small>${formatFileSize(video.size)}</small></div>
+        <div class="item-actions"><a class="secondary-button" href="http://localhost:8000${video.url}" target="_blank" rel="noopener">Open</a><button class="danger-button" type="button" data-delete-video="${video.id}">Delete</button></div>
+      </article>
+    `).join("") : '<p class="backup-empty">No videos uploaded yet.</p>';
+  } catch (error) {
+    list.innerHTML = `<p class="backup-empty">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+document.querySelector("#videoUploadButton").addEventListener("click", async () => {
+  const input = document.querySelector("#videoUploadInput");
+  const button = document.querySelector("#videoUploadButton");
+  const progress = document.querySelector("#videoUploadProgress");
+  const message = document.querySelector("#videoUploadMessage");
+  const file = input.files && input.files[0];
+
+  if (!file) {
+    message.textContent = "Choose a video file first.";
+    return;
+  }
+  if (!file.type.startsWith("video/")) {
+    message.textContent = "Only video files are allowed.";
+    return;
+  }
+  if (file.size > MAX_VIDEO_SIZE) {
+    message.textContent = "Video exceeds the 1 GB upload limit.";
+    return;
+  }
+
+  const uploadId = crypto.randomUUID();
+  const totalChunks = Math.ceil(file.size / VIDEO_CHUNK_SIZE);
+  button.disabled = true;
+  progress.style.display = "block";
+  progress.value = 0;
+  message.textContent = "Uploading video...";
+
+  try {
+    for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex += 1) {
+      const start = chunkIndex * VIDEO_CHUNK_SIZE;
+      const chunk = file.slice(start, Math.min(start + VIDEO_CHUNK_SIZE, file.size));
+      const form = new FormData();
+      form.append("chunk", chunk, file.name);
+      form.append("upload_id", uploadId);
+      form.append("chunk_index", String(chunkIndex));
+      form.append("total_chunks", String(totalChunks));
+      form.append("total_size", String(file.size));
+      form.append("filename", file.name);
+      form.append("mime_type", file.type);
+
+      const response = await fetch("http://localhost:8000/api/v1/admin/videos/upload", {
+        method: "POST",
+        credentials: "include",
+        body: form
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.detail || "Video upload failed.");
+      progress.value = Math.round(((chunkIndex + 1) / totalChunks) * 100);
+    }
+
+    message.textContent = "Video uploaded successfully.";
+    input.value = "";
+    await loadAdminVideos();
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelector("#videoUploadList").addEventListener("click", async event => {
+  const button = event.target.closest("[data-delete-video]");
+  if (!button) return;
+  if (!window.confirm("Delete this video?")) return;
+  button.disabled = true;
+  try {
+    await window.PatealawaApi.request("admin-videos", "DELETE", { id: Number(button.dataset.deleteVideo) });
+    await loadAdminVideos();
+  } catch (error) {
+    document.querySelector("#videoUploadMessage").textContent = error.message;
+  }
+});
+
+loadAdminVideos().catch(() => {});
+
 document.querySelector("#backupSqlDatabaseButton").addEventListener("click", async event => {
   const button = event.currentTarget;
   const message = document.querySelector("#sqlBackupMessage");

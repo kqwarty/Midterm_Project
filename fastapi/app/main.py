@@ -5,13 +5,17 @@ import re
 import base64
 import binascii
 import secrets
+import shutil
+import uuid
+from pathlib import Path as FileSystemPath
 from datetime import datetime
 from decimal import Decimal
 
 import bcrypt
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request, Response, status
-from fastapi import Body
+from fastapi import Body, File, Form, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
@@ -28,6 +32,7 @@ from app.models import (
     InventoryItem,
     Product,
     StoreSettings,
+    VideoUpload,
 )
 from app.schemas import (
     AdminRecordId,
@@ -56,6 +61,14 @@ from app.schemas import (
 logger = logging.getLogger(__name__)
 settings = get_settings()
 app = FastAPI(title=settings.app_name, version="0.1.0")
+
+PROJECT_ROOT = FileSystemPath(__file__).resolve().parent.parent.parent
+VIDEO_DIR = PROJECT_ROOT / "storage" / "videos"
+VIDEO_CHUNK_DIR = PROJECT_ROOT / "storage" / ".video_chunks"
+VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+VIDEO_CHUNK_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/media/videos", StaticFiles(directory=str(VIDEO_DIR)), name="videos")
+
 app.add_middleware(
     SessionMiddleware,
     secret_key=settings.session_secret.get_secret_value(),
@@ -221,6 +234,135 @@ def apply_admin_product(product: Product, payload: AdminProductWrite) -> None:
 @app.get("/", include_in_schema=False)
 def root() -> dict[str, str]:
     return {"message": settings.app_name, "docs": "/docs", "health": "/health"}
+
+
+@app.post("/api/v1/admin/videos/upload", tags=["admin videos"])
+async def upload_admin_video_chunk(
+    chunk: UploadFile = File(...),
+    upload_id: str = Form(...),
+    chunk_index: int = Form(...),
+    total_chunks: int = Form(...),
+    total_size: int = Form(...),
+    filename: str = Form(...),
+    mime_type: str = Form(default="application/octet-stream"),
+    admin: AdminUser = Depends(current_admin),
+    db: Session = Depends(get_db),
+) -> dict[str, object]:
+    if total_size <= 0 or total_size > 1024 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Video size must be 1 GB or less.")
+    if total_chunks < 1 or chunk_index < 0 or chunk_index >= total_chunks:
+        raise HTTPException(status_code=422, detail="Invalid upload chunk range.")
+    if not mime_type.startswith("video/"):
+        raise HTTPException(status_code=415, detail="Only video files are allowed.")
+
+    try:
+        uuid.UUID(upload_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail="Invalid upload ID.") from exc
+
+    safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", FileSystemPath(filename).name).strip("._")
+    extension = FileSystemPath(safe_name).suffix.lower()
+    if extension not in {".mp4", ".webm", ".mov", ".m4v", ".mkv", ".avi"}:
+        raise HTTPException(status_code=415, detail="Unsupported video format.")
+    if not safe_name:
+        raise HTTPException(status_code=422, detail="A valid video filename is required.")
+
+    temp_dir = VIDEO_CHUNK_DIR / upload_id
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    chunk_path = temp_dir / f"{chunk_index:06d}.part"
+
+    try:
+        with chunk_path.open("wb") as target:
+            shutil.copyfileobj(chunk.file, target)
+    finally:
+        await chunk.close()
+
+    if chunk_index + 1 != total_chunks:
+        return {"complete": False, "receivedChunks": chunk_index + 1, "totalChunks": total_chunks}
+
+    assembled = temp_dir / "assembled.video"
+    try:
+        with assembled.open("wb") as target:
+            for index in range(total_chunks):
+                part = temp_dir / f"{index:06d}.part"
+                if not part.exists():
+                    raise HTTPException(status_code=409, detail="Some upload chunks are missing.")
+                with part.open("rb") as source:
+                    shutil.copyfileobj(source, target)
+
+        assembled_size = assembled.stat().st_size
+        if assembled_size != total_size:
+            raise HTTPException(status_code=409, detail="The uploaded file size does not match.")
+
+        stored_name = f"{uuid.uuid4().hex}{extension}"
+        final_path = VIDEO_DIR / stored_name
+        shutil.move(str(assembled), str(final_path))
+
+        record = VideoUpload(
+            original_name=safe_name,
+            stored_name=stored_name,
+            file_path=f"storage/videos/{stored_name}",
+            mime_type=mime_type,
+            file_size=assembled_size,
+            uploaded_by=admin.user_id,
+        )
+        db.add(record)
+        db.commit()
+        db.refresh(record)
+        shutil.rmtree(temp_dir, ignore_errors=True)
+
+        return {
+            "complete": True,
+            "video": {
+                "id": record.video_id,
+                "name": record.original_name,
+                "size": record.file_size,
+                "mimeType": record.mime_type,
+                "url": f"/media/videos/{record.stored_name}",
+            },
+        }
+    except HTTPException:
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        raise
+    except SQLAlchemyError as exc:
+        if final_path.exists():
+            final_path.unlink()
+        shutil.rmtree(temp_dir, ignore_errors=True)
+        db.rollback()
+        logger.exception("FastAPI could not save uploaded video metadata")
+        raise HTTPException(status_code=503, detail="The video could not be saved.") from exc
+
+
+@app.get("/api/v1/admin/videos", tags=["admin videos"])
+def list_admin_videos(
+    _admin: AdminUser = Depends(current_admin),
+    db: Session = Depends(get_db),
+) -> dict[str, list[dict[str, object]]]:
+    records = db.scalars(select(VideoUpload).order_by(VideoUpload.created_at.desc())).all()
+    return {"videos": [{
+        "id": record.video_id,
+        "name": record.original_name,
+        "size": record.file_size,
+        "mimeType": record.mime_type,
+        "url": f"/media/videos/{record.stored_name}",
+    } for record in records]}
+
+
+@app.delete("/api/v1/admin/videos", tags=["admin videos"])
+def delete_admin_video(
+    payload: AdminRecordId,
+    _admin: AdminUser = Depends(current_admin),
+    db: Session = Depends(get_db),
+) -> dict[str, bool]:
+    record = db.get(VideoUpload, payload.id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Video not found.")
+    file_path = PROJECT_ROOT / record.file_path
+    db.delete(record)
+    db.commit()
+    if file_path.exists():
+        file_path.unlink()
+    return {"deleted": True}
 
 
 @app.get("/health", response_model=HealthResponse, tags=["health"])
