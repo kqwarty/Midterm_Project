@@ -16,4 +16,3 @@ __pycache__/
 .pytest_cache/
 .vscode/
 .mcp.json
-*.zip

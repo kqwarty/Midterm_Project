@@ -5,3 +5,4 @@ storage/videos/*.mov filter=lfs diff=lfs merge=lfs -text
 storage/videos/*.m4v filter=lfs diff=lfs merge=lfs -text
 storage/videos/*.webm filter=lfs diff=lfs merge=lfs -text
 VideoScreenRecord/*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
