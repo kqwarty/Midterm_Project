@@ -120,6 +120,10 @@ h1 {
   background: #10131a;
 }
 
+.preview video[hidden] {
+  display: none;
+}
+
 .file-details {
   display: flex;
   align-items: center;
