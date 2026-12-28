@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Upload</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="upload-card">
+      <header>
+        <p class="eyebrow">Media Upload</p>
+        <h1>Upload a video</h1>
+        <p class="subtitle">Choose or drop a video to preview it below.</p>
+      </header>
+
+      <label class="drop-zone" id="dropZone" for="videoInput">
+        <input
+          id="videoInput"
+          type="file"
+          accept="video/*"
+          aria-label="Choose a video file"
+        />
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Drop your video here</strong>
+        <span>or click to browse</span>
+        <small>MP4, WebM, or MOV · Maximum 100 MB</small>
+      </label>
+
+      <p class="error" id="errorMessage" role="alert"></p>
+
+      <section class="preview" id="preview" hidden>
+        <video id="videoPreview" controls></video>
+        <div class="file-details">
+          <div>
+            <strong id="fileName"></strong>
+            <span id="fileSize"></span>
+          </div>
+          <button type="button" id="removeButton" class="remove-button">
+            Remove
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
