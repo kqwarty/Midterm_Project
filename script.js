@@ -20,53 +20,68 @@ function formatBytes(bytes) {
   return `${value.toFixed(unitIndex === 0 ? 0 : 1)} ${units[unitIndex]}`;
 }
 
-function clearVideo() {
+function clearFile() {
   if (objectUrl) {
     URL.revokeObjectURL(objectUrl);
     objectUrl = null;
   }
 
   videoPreview.removeAttribute("src");
+  videoPreview.hidden = false;
   videoPreview.load();
   videoInput.value = "";
   preview.hidden = true;
   errorMessage.textContent = "";
 }
 
-function showVideo(file) {
+function showFile(file) {
   errorMessage.textContent = "";
 
-  if (!file.type.startsWith("video/")) {
-    errorMessage.textContent = "Please choose a valid video file.";
+  if (file.size > MAX_FILE_SIZE) {
+    errorMessage.textContent =
+      "This file is larger than the 100 MB limit.";
     videoInput.value = "";
     return;
   }
 
-  if (file.size > MAX_FILE_SIZE) {
-    errorMessage.textContent =
-      "This video is larger than the 100 MB upload limit.";
+  const isVideo = file.type.startsWith("video/");
+  const isZip =
+    file.type === "application/zip" ||
+    file.type === "application/x-zip-compressed" ||
+    file.name.toLowerCase().endsWith(".zip");
+
+  if (!isVideo && !isZip) {
+    errorMessage.textContent = "Please choose a video or ZIP file.";
     videoInput.value = "";
     return;
   }
 
   if (objectUrl) {
     URL.revokeObjectURL(objectUrl);
+    objectUrl = null;
   }
 
-  objectUrl = URL.createObjectURL(file);
-  videoPreview.src = objectUrl;
+  videoPreview.hidden = !isVideo;
+  if (isVideo) {
+    objectUrl = URL.createObjectURL(file);
+    videoPreview.src = objectUrl;
+    videoPreview.load();
+  } else {
+    videoPreview.removeAttribute("src");
+    videoPreview.load();
+  }
+
   fileName.textContent = file.name;
   fileSize.textContent = formatBytes(file.size);
   preview.hidden = false;
-  videoPreview.load();
 }
 
 videoInput.addEventListener("change", (event) => {
   const [file] = event.target.files;
-  if (file) showVideo(file);
+  if (file) showFile(file);
 });
 
-removeButton.addEventListener("click", clearVideo);
+removeButton.addEventListener("click", clearFile);
 
 ["dragenter", "dragover"].forEach((eventName) => {
   dropZone.addEventListener(eventName, (event) => {
@@ -84,5 +99,5 @@ removeButton.addEventListener("click", clearVideo);
 
 dropZone.addEventListener("drop", (event) => {
   const [file] = event.dataTransfer.files;
-  if (file) showVideo(file);
+  if (file) showFile(file);
 });

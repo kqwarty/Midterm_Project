@@ -3,28 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Video Upload</title>
+    <title>Video and ZIP File Upload</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="upload-card">
       <header>
         <p class="eyebrow">Media Upload</p>
-        <h1>Upload a video</h1>
-        <p class="subtitle">Choose or drop a video to preview it below.</p>
+        <h1>Choose a video or ZIP file</h1>
+        <p class="subtitle">
+          Select or drop a video to preview it, or choose a ZIP archive up to
+          100 MB.
+        </p>
       </header>
 
       <label class="drop-zone" id="dropZone" for="videoInput">
         <input
           id="videoInput"
           type="file"
-          accept="video/*"
-          aria-label="Choose a video file"
+          accept="video/*,.zip,application/zip,application/x-zip-compressed"
+          aria-label="Choose a video or ZIP file"
         />
         <span class="upload-icon" aria-hidden="true">↑</span>
-        <strong>Drop your video here</strong>
+        <strong>Drop your video or ZIP file here</strong>
         <span>or click to browse</span>
-        <small>MP4, WebM, or MOV · Maximum 100 MB</small>
+        <small>MP4, WebM, MOV, or ZIP · Maximum 100 MB</small>
       </label>
 
       <p class="error" id="errorMessage" role="alert"></p>
